@@ -26,32 +26,27 @@ def metricas_basicas(palavras):
     }
 
 def frequentes(palavras, classificadas, titulo):
-    total_palavras = len(palavras)
     tipos_palavras = Counter(palavras)
     palavras_frequentes = tipos_palavras.most_common(classificadas)
 
     words, counts = zip(*palavras_frequentes)
-    percents = [(c / total_palavras) * 100 for c in counts]
 
     figure(figsize=(10,5))
-    bar(words, percents)
+    bar(words, counts)
     xticks(rotation=45)
-    ylabel("Frequência (%)")
+    ylabel("Frequência")
     title(f'{classificadas} palavras mais frequentes - {titulo}')
 
 def raras(palavras, classificadas, titulo):
-    total_palavras = len(palavras)
     tipos_palavras = Counter(palavras)
     tipos_palavras = {p: q for p, q in tipos_palavras.items() if q > 1}
     palavras_raras = sorted(tipos_palavras.items(), key=lambda x: x[1])[:classificadas]
 
     words, counts = zip(*palavras_raras)
-    percents = [(c / total_palavras) * 100 for c in counts]
-
     figure(figsize=(10,5))
-    bar(words, percents)
+    bar(words, counts)
     xticks(rotation=45)
-    ylabel("Frequência (%)")
+    ylabel("Frequência")
     title(f'{classificadas} palavras mais raras - {titulo}')
     show()
 
@@ -64,8 +59,8 @@ if __name__ == "__main__":
     print("📖 Métricas - Bíblia")
     for titulo, valor in metricas_biblia.items():
         print(f"{titulo}: {valor}")
-    frequentes(palavras_biblia, 20, "Bíblia")
-    raras(palavras_biblia, 20, "Bíblia")
+    frequentes(palavras_biblia, 10, "Bíblia (II João 1:5 à II João 2:29)")
+    raras(palavras_biblia, 10, "Bíblia (II João 1:5 à II João 2:29)")
 
     with open("artigo_limpo.txt", "r", encoding="utf-8") as f:
         artigo_textos = f.read()
@@ -75,5 +70,5 @@ if __name__ == "__main__":
     print("\n📰 Métricas - Artigo")
     for titulo, valor in metricas_artigo.items():
         print(f"{titulo}: {valor}")
-    frequentes(palavras_artigo, 20, "Artigo")
-    raras(palavras_artigo, 20, "Artigo")
+    frequentes(palavras_artigo, 10, "Artigo")
+    raras(palavras_artigo, 10, "Artigo")
